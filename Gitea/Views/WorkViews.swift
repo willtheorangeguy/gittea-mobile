@@ -147,6 +147,8 @@ struct IssueDetailView: View {
                             HStack { Avatar(name: comment.user?.login ?? "", url: comment.user?.avatar_url, size: 28); Text(comment.user?.login ?? "Unknown").font(.subheadline.weight(.semibold)); Spacer(); Text(DateText.relative(comment.created_at)).font(.caption).foregroundStyle(.secondary) }
                             MarkdownView(text: comment.body)
                         }.padding(.vertical, 8)
+                            .accessibilityElement(children: .combine)
+                            .accessibilityIdentifier("issueComment-\(comment.id)")
                     }
                     PageFooter(model: comments, emptyTitle: "Start the conversation", emptySymbol: "bubble.left.and.bubble.right", emptyDescription: "Share an idea, ask a question, or leave some feedback.", retry: reloadComments, more: { await comments.next(fetchComments) })
                     if repo.archived != true { Button { compose = true } label: { Label("Add a comment", systemImage: "square.and.pencil").fontWeight(.semibold) }.accessibilityIdentifier("addComment") }

@@ -1,6 +1,12 @@
 name: Native iOS
 
 on:
+  workflow_dispatch:
+    inputs:
+      test_filter:
+        description: Optional test identifier to run (empty runs the full suite)
+        required: false
+        default: ''
   push:
     paths:
       - 'Gitea/**'
@@ -32,11 +38,17 @@ jobs:
               output.write('GITEA_SIMULATOR_ID=' + iphone['udid'] + '\n')
           PY
       - name: Build and test
+        env:
+          GITEA_TEST_FILTER: ${{ inputs.test_filter }}
         run: |
+          test_selection=()
+          if [ -n "$GITEA_TEST_FILTER" ]; then
+            test_selection+=("-only-testing:$GITEA_TEST_FILTER")
+          fi
           xcodebuild -project Gitea.xcodeproj -scheme Gitea \
             -destination "platform=iOS Simulator,id=$GITEA_SIMULATOR_ID" \
             -derivedDataPath .build/DerivedData -resultBundlePath .build/Tests.xcresult \
-            -parallel-testing-enabled NO test
+            -parallel-testing-enabled NO "${test_selection[@]}" test
       - uses: actions/upload-artifact@v4
         if: always()
         with:

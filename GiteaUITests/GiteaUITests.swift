@@ -44,12 +44,15 @@ final class GiteaUITests: XCTestCase {
         app.buttons["sendComment"].tap()
         let dismissed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: body)
         XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 5), .completed)
-        let comment = app.staticTexts["This works from the simulator."]
-        // The conversation is a lazy List. Reveal the new row above the composer button.
+        let comment = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
+            "issueComment-", "This works from the simulator."
+        )).firstMatch
         for _ in 0..<6 {
             if comment.waitForExistence(timeout: 1) { break }
-            app.swipeDown()
+            app.swipeUp()
         }
+        if !comment.exists { print(app.debugDescription) }
         XCTAssertTrue(comment.exists)
         capture("Issue conversation")
     }
