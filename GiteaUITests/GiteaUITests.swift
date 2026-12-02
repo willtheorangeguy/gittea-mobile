@@ -42,7 +42,15 @@ final class GiteaUITests: XCTestCase {
         let body = app.textViews["commentBody"]
         XCTAssertTrue(body.waitForExistence(timeout: 5)); body.tap(); body.typeText("This works from the simulator.")
         app.buttons["sendComment"].tap()
-        XCTAssertTrue(app.staticTexts["This works from the simulator."].waitForExistence(timeout: 5))
+        let dismissed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: body)
+        XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 5), .completed)
+        let comment = app.staticTexts["This works from the simulator."]
+        // The conversation is a lazy List. Reveal the new row above the composer button.
+        for _ in 0..<6 {
+            if comment.waitForExistence(timeout: 1) { break }
+            app.swipeDown()
+        }
+        XCTAssertTrue(comment.exists)
         capture("Issue conversation")
     }
 
