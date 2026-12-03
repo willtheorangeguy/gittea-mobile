@@ -36,7 +36,7 @@
     "@types/react": "~19.2.15",
     "braces": "file:vendor/braces",
     "jest-expo": "^56.0.5",
-    "node-forge": "file:vendor/node-forge",
+    "node-forge": "^1.4.4",
     "typescript": "~6.0.3"
   },
   "private": true,
@@ -44,6 +44,7 @@
     "image-size": "2.0.4",
     "uuid": "11.1.1",
     "argparse": "2.0.1",
-    "glob@>=9": "^14.0.6"
+    "glob@>=9": "^14.0.6",
+    "minimatch@>=7": "^11.0.9"
   }
 }
