@@ -37,7 +37,7 @@
     "braces": "file:vendor/braces",
     "jest-expo": "^56.0.5",
     "node-forge": "^1.4.4",
-    "typescript": "~6.0.3"
+    "typescript": "~7.1.2"
   },
   "private": true,
   "overrides": {
